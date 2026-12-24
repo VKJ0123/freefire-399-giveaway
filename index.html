@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Fire 399 Diamonds Giveaway</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  background: linear-gradient(90deg,#e52b00,#ff7200);
+  padding: 30px 10px;
+}
+header h1 { margin: 0; }
+.container {
+  max-width: 430px;
+  margin: 45px auto;
+  padding: 25px;
+  background: #202020;
+  border: 1px solid #ff4b00;
+  border-radius: 14px;
+}
+h2 { color: #ff6500; }
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #555;
+  border-radius: 7px;
+  background: #111;
+  color: white;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  background: #ed3b00;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 17px;
+  font-weight: bold;
+}
+#message { margin-top: 15px; }
+footer { color: #aaa; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>FREE FIRE GIVEAWAY</h1>
+<p>399 Diamonds Registration</p>
+</header>
+
+<div class="container">
+<h2>399 Diamonds Giveaway</h2>
+<p>Register for the giveaway!</p>
+
+<form id="registrationForm">
+<input id="playerName" placeholder="Player Name" required maxlength="40">
+<input id="gameUID" placeholder="Free Fire Player UID" required maxlength="30">
+<input id="email" type="email" placeholder="Email Address" required maxlength="254">
+<button id="submitButton" type="submit">REGISTER NOW</button>
+</form>
+
+<p id="message"></p>
+</div>
+
+<footer>
+Independent fan-made giveaway page.
+Not affiliated with Garena.
+</footer>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const form = document.getElementById('registrationForm');
+const message = document.getElementById('message');
+const button = document.getElementById('submitButton');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  button.disabled = true;
+  message.textContent = 'Submitting...';
+
+  const entry = {
+    player_name: document.getElementById('playerName').value.trim(),
+    game_uid: document.getElementById('gameUID').value.trim(),
+    email: document.getElementById('email').value.trim()
+  };
+
+  try {
+    const { error } = await supabase
+      .from('giveaway_entries')
+      .insert([entry]);
+
+    if (error) throw error;
+
+    message.textContent = 'Registration successful!';
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'Registration failed. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
